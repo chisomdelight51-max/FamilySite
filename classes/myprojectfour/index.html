@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="calculator-container">
+        <div class="header">
+            <h1>Calculator</h1>
+            <button class="settings-btn" onclick="openSettings()">⚙️</button>
+        </div>
+        <div class="calculator">
+            <div class="operation-display" id="operationDisplay"></div>
+            <input type="text" class="display" id="display" placeholder="0" readonly>
+            <div class="buttons">
+                <button class="btn btn-function" onclick="clearDisplay()">AC</button>
+                <button class="btn btn-function" onclick="deleteLast()">DEL</button>
+                <button class="btn btn-function" onclick="appendPercentage()">%</button>
+                <button class="btn btn-operator" onclick="appendOperator('/')">÷</button>
+                <button class="btn btn-operator" onclick="appendOperator('*')">×</button>
+
+                <button class="btn" onclick="appendNumber('7')">7</button>
+                <button class="btn" onclick="appendNumber('8')">8</button>
+                <button class="btn" onclick="appendNumber('9')">9</button>
+                <button class="btn btn-operator" onclick="appendOperator('-')">−</button>
+
+                <button class="btn" onclick="appendNumber('4')">4</button>
+                <button class="btn" onclick="appendNumber('5')">5</button>
+                <button class="btn" onclick="appendNumber('6')">6</button>
+                <button class="btn btn-operator" onclick="appendOperator('+')">+</button>
+
+                <button class="btn" onclick="appendNumber('1')">1</button>
+                <button class="btn" onclick="appendNumber('2')">2</button>
+                <button class="btn" onclick="appendNumber('3')">3</button>
+                <button class="btn btn-equals" onclick="calculate()" style="grid-row: span 2;">
+                    <span>=</span>
+                </button>
+
+                <button class="btn" onclick="appendNumber('0')" style="grid-column: span 2;">0</button>
+                <button class="btn" onclick="appendNumber('.')">.</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <button class="close-btn" onclick="closeSettings()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Theme Toggle -->
+                <div class="settings-section">
+                    <h3>Appearance</h3>
+                    <div class="theme-toggle">
+                        <label class="switch">
+                            <input type="checkbox" id="themeToggle" onchange="toggleTheme()">
+                            <span class="slider"></span>
+                        </label>
+                        <span class="theme-label">Dark Mode</span>
+                    </div>
+                </div>
+
+                <!-- History Section -->
+                <div class="settings-section">
+                    <div class="history-header">
+                        <h3>Calculation History</h3>
+                        <button class="clear-history-btn" onclick="clearHistory()">Clear</button>
+                    </div>
+                    <div class="history-container" id="historyContainer">
+                        <p class="no-history">No history yet</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
